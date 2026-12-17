@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SphericalDesign.exists_spherical_8_design_card_95",
+    "SphericalDesign.minDesignSize_eight_le_95"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

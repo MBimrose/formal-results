@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A spherical 8-design with 95 points on the 3-sphere"
+  description: >-
+    Proves in Lean 4 with Mathlib that there is a set of 95 distinct points on the unit sphere
+    S³ ⊂ ℝ⁴ that is a spherical 8-design: the average over the points of every real polynomial
+    of total degree at most 8 equals its average over S³. Hence the least size of a spherical
+    8-design in four dimensions is at most 95. OEIS A076870 lists 96, and Sloane, Hardin and
+    Cara (2003) conjectured that four-dimensional 8-designs exist if and only if N ≥ 96 (their
+    Table 1 lists τ4(95) = 7). The design is a union of 19 orbits of the order-5 rotation
+    (z, w) ↦ (ζz, ζw) of ℂ²; the 19 seeds are an exact zero of 71 polynomial equations, obtained
+    from a rational approximate zero with a kernel-checked residual and a contraction argument.
+    Minimality of 95 is not claimed.
+  authors:
+    - "Miles Bimrose"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Miles Bimrose"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO, math.MG, math.NA]
+  msc2020: [05B30, 52C35, 65D32]
+
+sources:
+  - title: "A spherical 8-design with 95 points on the 3-sphere (this formalization)"
+    type: original-proof
+    authors:
+      - "Miles Bimrose"
+    relationship: other
+    note: >-
+      The construction and the proof are first presented by this formalization. The Lean proof
+      and its numerical certificate were produced by an autonomous multi-agent LLM system
+      designed and operated by the author. As far as our literature check could establish
+      (LITERATURE.md), no spherical 8-design on S³ with fewer than 96 points was known.
+    author_endorsement: n/a
+  - title: "Spherical Designs in Four Dimensions"
+    type: paper
+    authors:
+      - "N. J. A. Sloane"
+      - "R. H. Hardin"
+      - "P. Cara"
+    id: "doi:10.1109/ITW.2003.1216742"
+    location: "Proceedings 2003 IEEE Information Theory Workshop (Paris), pp. 253–258; author copy https://neilsloane.com/doc/paris2.pdf"
+    relationship: background
+    note: >-
+      Source of the conjecture this result answers. Table 1 lists conjectured values τ4(95) = 7
+      and τ4(96) = 8, and Section III conjectures that four-dimensional 8-designs exist if and
+      only if N ≥ 96. Its 96-point 8-design is numerical only ("putative"). The result here
+      contradicts these two conjectured statements. The paper is not a source of the proof.
+    author_endorsement: not-contacted
+  - title: "Smallest number of points in a spherical n-design in four dimensions (OEIS A076870)"
+    type: other
+    contributors:
+      - name: "N. J. A. Sloane"
+        role: "author of the OEIS entry (2002); values from R. H. Hardin and N. J. A. Sloane"
+    id: "https://oeis.org/A076870"
+    location: "https://oeis.org/A076870"
+    relationship: background
+    note: >-
+      Lists a(8) = 96 with the comment "Most of these values are just conjectures"; reference
+      "R. H. Hardin and N. J. A. Sloane, in preparation". The result shows a(8) ≤ 95.
+    author_endorsement: not-contacted
+  - title: "lefttosolve statement file statements/oeis-a076870.lean"
+    type: other
+    id: "https://github.com/lefttosolve2/open-math-agents"
+    location: "statements/oeis-a076870.lean in the upstream repository lefttosolve2/open-math-agents"
+    relationship: other
+    note: >-
+      The Challenge restates the definitions of this file (`S3`, `ev`, `IsSphericalDesign`,
+      and the minimum `a`, here `minDesignSize`) in the namespace `SphericalDesign`; the only
+      textual change is `noncomputable` on `S3`.
+    author_endorsement: n/a
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves the existence of a 95-point spherical 8-design on S³ and the bound a(8) ≤ 95
+    (Comparator-checked against the Challenge). Does not determine a(8), does not prove any
+    lower bound, and does not address the other values of A076870.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["grange-1", "holonyak-2"]
+      framework: "in-house autonomous multi-agent Lean proving system designed and operated by the author"
+      tool_setup: >-
+        AI-generated: the construction, the numerical certificate and the Lean proof were
+        produced by an autonomous multi-agent system of large language models (served locally
+        under the aliases grange-1 and holonyak-2) working with the Lean compiler. The port to
+        Lean v4.37.0 and the module system, the Challenge, and this packaging were done with an
+        AI coding assistant.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local GPU servers"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    No human mathematical input to the proof.
+
+fidelity:
+  divergences: >-
+    None known. Points are elements of EuclideanSpace ℝ (Fin 4) and a design is a Finset (so the
+    95 points are distinct); the sphere average is the normalised average for
+    volume.toSphere; "degree at most 8" is MvPolynomial.totalDegree ≤ 8.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human has read the mathematics of the proof line by line. The proof is kernel-checked
+    (axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide). The informal
+    account in README.md was written from the Lean source by the packaging assistant. The
+    numbers were checked independently with check_design95.py. A public review issue on the
+    lefttosolve site (#293827, December 2026) reports an independent numerical check; it is not
+    a line-by-line review either.
+
+alignment:
+  namespace: "SphericalDesign"
+  statements:
+    - source: "OEIS A076870, a(8) = 96 (conjectured)"
+      lean: "SphericalDesign.minDesignSize_eight_le_95"
+      module: "Solution"
+      status: proved
+      note: "Shows a(8) ≤ 95, so the listed value 96 is not the minimum."
+    - source: "Sloane–Hardin–Cara 2003, Table 1, τ4(95) = 7 (conjectured)"
+      lean: "SphericalDesign.exists_spherical_8_design_card_95"
+      module: "Solution"
+      status: proved
+      note: "Gives τ4(95) ≥ 8."
+
+acknowledgements: >-
+  Formal statement adapted from the lefttosolve statement file statements/oeis-a076870.lean
+  (upstream repository lefttosolve2/open-math-agents). Built on Mathlib.
