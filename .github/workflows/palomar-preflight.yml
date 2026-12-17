@@ -1,0 +1,28 @@
+# Palomar's own complete mechanical verification, run from this repository before a submission
+# (agent protocol at https://submit.palomar-registry.org/llms.txt, "Mechanical preflight").
+# Start it by hand for one result directory; the reusable workflow and its pipeline_commit input
+# are pinned to the same full commit of PalomarRegistry/PalomarSubmission.
+name: Palomar preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Result directory under results/
+        required: true
+        default: spherical-8-design-95-points
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"results/{0}","comparator_config_path":"results/{0}/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}}', inputs.project) }}
