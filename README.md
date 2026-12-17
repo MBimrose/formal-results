@@ -7,6 +7,7 @@ Machine-checked Lean 4 proofs of mathematical results, prepared for registration
 
 | Directory | Result | Status |
 |---|---|---|
+| `results/spherical-8-design-95-points` | A spherical 8-design with 95 points on the 3-sphere: the least size of an 8-design in four dimensions is at most 95, below the conjectured 96 of OEIS A076870 | proved and Comparator-checked; not yet registered |
 | `results/erdos-409-part-i` | Erdős Problem 409 (i): the iteration count of n ↦ φ(n) + 1 as an explicit recursion | pipeline test and worked example; not for registration |
 
 No result in this repository is registered at Palomar yet.
