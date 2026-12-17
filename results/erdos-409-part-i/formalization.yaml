@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# This project is a PIPELINE TEST: in our own assessment (README) it does NOT meet Palomar's
+# research-interest requirement and is not submitted for registration.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 409 (i): the iteration count of n ↦ φ(n) + 1 as an explicit recursion"
+  description: >-
+    For n > 0 the iteration n ↦ φ(n) + 1 (φ Euler's totient function) reaches a prime. This
+    formalization proves, in Lean 4 with Mathlib, that the least number of iterations needed is
+    the explicit recursively defined function c with c(0) = 0, c(1) = 1, c(p) = 0 for p prime
+    and c(n) = 1 + c(φ(n) + 1) for composite n ≥ 2 (OEIS A039651). It answers the formal
+    statement `Erdos409.erdos_409.parts.i` of google-deepmind/formal-conjectures, whose answer is
+    a function left open. It says nothing about the growth of c(n), which is what Erdős Problem
+    409 asks about; the asymptotic variants remain open and are not addressed.
+  authors:
+    - "Miles Bimrose"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Miles Bimrose"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11A25, 11A41]
+
+sources:
+  - title: "Recursive description of the number of iterations of n ↦ φ(n) + 1 needed to reach a prime (OEIS A039651)"
+    type: folklore
+    id: "https://oeis.org/A039651"
+    location: "https://oeis.org/A039651"
+    relationship: formalizes
+    note: >-
+      The recursion is immediate from the definition of the iteration count; the only
+      mathematical input is that φ(n) + 1 < n for composite n ≥ 2. No novelty is claimed.
+    author_endorsement: n/a
+  - title: "Erdős Problem #409"
+    type: web discussion
+    id: "https://www.erdosproblems.com/409"
+    location: "https://www.erdosproblems.com/409"
+    relationship: background
+    note: >-
+      Erdős asks how many iterations are needed (in the asymptotic sense) and about the
+      distribution of the primes reached. This formalization does not answer those questions.
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/409.lean"
+    relationship: other
+    note: >-
+      Challenge.lean restates `erdos_409.parts.i.answer` and `erdos_409.parts.i` from this file
+      verbatim (attributes dropped, Mathlib-only imports). The termination argument follows the
+      proved test theorem `erdos_409.variants.termination` in the same file.
+
+status:
+  scope: >-
+    Proves that the explicit recursive function c is the least iteration count for every n > 0
+    (Comparator-checked against the Challenge, with `erdos_409.parts.i.answer` supplied as a
+    definition). Does not prove any asymptotic bound for c(n) (the isTheta, isBigO and
+    isLittleO variants of formal-conjectures) and does not address parts (ii) and (iii).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["grange-1", "holonyak-2"]
+      framework: "in-house autonomous multi-agent Lean proving system"
+      tool_setup: >-
+        AI-generated: the Lean proof was written by an autonomous multi-agent system of large
+        language models (served locally under the aliases grange-1 and holonyak-2) working with
+        the Lean compiler; every proof was machine-checked by the Lean kernel, and the axiom set
+        was audited. The port to Lean v4.37.0 and the module system was done with AI assistance.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local GPU servers"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The proof was produced without human mathematical input and was not reviewed by a human
+    mathematician.
+
+fidelity:
+  divergences: >-
+    None for the formal statement (copied from formal-conjectures). Relative to the informal
+    Erdős problem the formal statement is much weaker: any function computing the count
+    satisfies it.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    Kernel-checked; axioms of the Solution theorem are propext, Classical.choice and Quot.sound.
+    No human mathematical review.
+
+alignment:
+  namespace: "Erdos409"
+  statements:
+    - source: "formal-conjectures Erdos409.erdos_409.parts.i"
+      lean: "Erdos409.erdos_409.parts.i"
+      module: "Solution"
+      status: proved
+      note: "Same statement; `Erdos409.erdos_409.parts.i.answer` is supplied by the Solution."
+
+acknowledgements: >-
+  Statement from google-deepmind/formal-conjectures (Apache-2.0). Built on Mathlib.

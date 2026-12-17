@@ -1,0 +1,80 @@
+# Modelled on PalomarRegistry/PalomarTemplate .github/workflows/ci.yml, adapted to one Lean
+# project per directory under results/. Actions are pinned to the same commits as the template.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sources:
+    name: Check sources and metadata
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.list.outputs.projects }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check Lean source requirements and Comparator configurations
+        run: python3 tools/check_sources.py
+      - name: Check formalization.yaml files
+        run: |
+          python3 -m pip install --quiet pyyaml
+          for f in results/*/formalization.yaml; do python3 tools/validate_metadata.py "$f"; done
+      - name: List result projects
+        id: list
+        run: |
+          echo "projects=$(ls -d results/*/ | sed 's:/$::' | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.project }}
+    needs: sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.sources.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: true
+          lake-package-directory: ${{ matrix.project }}
+
+  comparator:
+    name: Comparator ${{ matrix.project }}
+    needs: sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.sources.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: false
+          lake-package-directory: ${{ matrix.project }}
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run the toolchain's lake comparator
+        run: tools/verify_comparator.sh "${{ matrix.project }}"

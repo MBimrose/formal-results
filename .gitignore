@@ -1,0 +1,6 @@
+/.lake/
+**/.lake/
+/.cache/
+/tmp/
+tools/banned_words.local
+__pycache__/
