@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos311.delta_le_exp_neg_div_iteratedLog", "Erdos311.delta_le_exp_neg_div_log_mul_log_log_sq"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

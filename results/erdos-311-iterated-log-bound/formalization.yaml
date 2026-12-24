@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unit fraction sums near 1: an upper bound for Erdős Problem 311"
+  description: >-
+    Let δ(N) be the least non-zero value of |1 - Σ_{n∈A} 1/n| over subsets A of {1, ..., N}.
+    Proves in Lean 4 with Mathlib that for every k ≥ 1 there are c > 0 and N₀ with
+    δ(N) ≤ exp(-cN/(log N · log log N ⋯ log^(k) N · (log^(k+1) N)²)) for all N ≥ N₀, where log^(j)
+    is the j-fold iterated logarithm; for k = 1 this is exp(-cN/(log N (log log N)²)). The best earlier upper bound we found is exp(-c₀N/((log N)³(log log N)³))
+    (Q. Tang, January 2026). The proof represents fractions with denominator lcm(1, ..., S) exactly as sums of
+    distinct unit fractions with small denominators, clearing one prime at a time, and then
+    applies this construction to itself at the scale log S. It is an upper bound only and does not answer the question of Erdős Problem 311.
+  authors:
+    - "Miles Bimrose"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Miles Bimrose"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11D68, 11B75]
+
+sources:
+  - title: "Unit fraction sums near 1: an upper bound for Erdős Problem 311 (this formalization)"
+    type: original-proof
+    authors:
+      - "Miles Bimrose"
+    relationship: other
+    note: >-
+      The bound and its proof are first presented by this formalization. The Lean proof was
+      produced by an autonomous multi-agent LLM system designed and operated by the author. As
+      far as our literature check could establish (LITERATURE.md), no upper bound of this
+      strength was known.
+    author_endorsement: n/a
+  - title: "Erdős Problem #311"
+    type: web discussion
+    contributors:
+      - name: "T. F. Bloom"
+        role: "maintainer of the Erdős Problems site"
+    id: "https://www.erdosproblems.com/311"
+    location: "https://www.erdosproblems.com/311"
+    relationship: background
+    note: "Source of the question, due to P. Erdős and R. L. Graham (1980)."
+    author_endorsement: not-contacted
+  - title: "A note on Problem #311"
+    type: paper
+    authors:
+      - "Quanyu Tang"
+    id: "https://github.com/QuanyuTang/erdos-problem-311-note"
+    location: "Theorem 4.1, version of 15 January 2026 (unrefereed)"
+    relationship: background
+    note: >-
+      The best earlier upper bound we found. The reduction from an exact representation of
+      1 - 1/lcm(1, ..., S) is the same; the construction of the representation is different.
+    author_endorsement: not-contacted
+  - title: "On further questions regarding unit fractions"
+    type: paper
+    authors:
+      - "Yang P. Liu"
+      - "Mehtaab Sawhney"
+    id: "arXiv:2404.07113"
+    location: "Lemma 4.1"
+    relationship: background
+    note: >-
+      The lemma that Tang's note strengthens. The plan that led to this proof started from it;
+      the final proof does not use it.
+    author_endorsement: not-contacted
+  - title: "FormalConjectures/ErdosProblems/311.lean"
+    type: other
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    location: "FormalConjectures/ErdosProblems/311.lean"
+    relationship: other
+    note: "The definition Erdos311.delta is copied unchanged from this file (Apache 2.0)."
+    author_endorsement: n/a
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves the upper bound for every fixed depth k ≥ 1 and all large N, with constants that
+    depend on k and are not named. Nothing uniform in k is proved. Proves no lower bound and nothing about a limit of -log δ(N)/N.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["grange-1", "holonyak-2"]
+      framework: "in-house autonomous multi-agent Lean proving system designed and operated by the author"
+      tool_setup: >-
+        AI-generated: the argument and the Lean proof were produced by an autonomous multi-agent
+        system of large language models (served locally under the aliases grange-1 and
+        holonyak-2) working with the Lean compiler. The port to Lean v4.37.0 and the module
+        system, the Challenge, and this packaging were done with an AI coding assistant.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local GPU servers"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    No human mathematical input to the proof.
+
+fidelity:
+  divergences: >-
+    None known. iteratedLog is Real.log applied repeatedly; it takes junk values only for small
+    N, below the threshold N₀ of the theorem. delta N is an infimum over a finite set that contains 1, so it is a minimum. The
+    formulation without the Erdős–Graham side condition is used; the Erdős Problems site states
+    that the two are equivalent.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human has read the mathematics of the proof line by line. The proof is kernel-checked
+    (axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide). The informal
+    account in README.md was written from the Lean source by the packaging assistant.
+
+alignment:
+  namespace: "Erdos311"
+  statements:
+    - source: "Improves Tang 2026, Theorem 4.1 (upper bound for δ(N) in Erdős Problem 311)"
+      lean: "Erdos311.delta_le_exp_neg_div_iteratedLog"
+      module: "Solution"
+      status: proved
+      note: "All depths k ≥ 1. Replaces the denominator ((log N)(log log N))³ by log N · log log N ⋯ log^(k) N · (log^(k+1) N)². Does not resolve the problem."
+    - source: "The case k = 1 of the previous statement, written out"
+      lean: "Erdos311.delta_le_exp_neg_div_log_mul_log_log_sq"
+      module: "Solution"
+      status: proved
+      note: "δ(N) ≤ exp(-cN/(log N (log log N)²))."
+
+acknowledgements: >-
+  Formal definition from the Formal Conjectures project. Built on Mathlib.
