@@ -77,7 +77,20 @@ sources:
     note: "The definition Erdos311.delta is copied unchanged from this file (Apache 2.0)."
     author_endorsement: n/a
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/ff14751b9c14fee61f1df2f2bf9206bdf91ebcd0/FormalConjectures/ErdosProblems/311.lean"
+    relationship: other
+    note: >-
+      Challenge.lean reuses the definition `Erdos311.delta` from this file unchanged. That file
+      states the open question and proves elementary bounds; it has no upper bound of the kind
+      proved here.
+  - id: "https://github.com/BarkaszPeter/erdos-311-reciprocal-subset-sums"
+    relationship: other
+    note: >-
+      "Astra" (18 December 2026) addresses the same problem through a different, conditional
+      result: assuming a logarithmic determinant inequality, that -log δ(N)/N has no finite
+      positive limit. We have not checked that claim. It states no upper bound for δ(N), and
+      the theorem here does not depend on it.
 
 status:
   scope: >-
