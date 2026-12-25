@@ -8,7 +8,7 @@ Machine-checked Lean 4 proofs of mathematical results, prepared for registration
 | Directory | Result | Status |
 |---|---|---|
 | `results/spherical-8-design-95-points` | A spherical 8-design with 95 points on the 3-sphere: the least size of an 8-design in four dimensions is at most 95, below the conjectured 96 of OEIS A076870 | registered as PALOMAR-2026-12-19-000171 |
-| `results/erdos-311-iterated-log-bound` | Unit fraction sums near 1 (Erdős Problem 311): δ(N) ≤ exp(−cN/(log N · (log log N)²)) for large N, and the same with further iterated logarithms at every fixed depth; upper bound only, the problem stays open | proved and Comparator-checked; submitted 24 December 2026 |
+| `results/erdos-311-iterated-log-bound` | Unit fraction sums near 1 (Erdős Problem 311): δ(N) ≤ exp(−cN/(log N · (log log N)²)) for large N, and the same with further iterated logarithms at every fixed depth; upper bound only, the problem stays open | registered as PALOMAR-2026-12-24-000282 |
 | `results/erdos-409-part-i` | Erdős Problem 409 (i): the iteration count of n ↦ φ(n) + 1 as an explicit recursion | pipeline test and worked example; not for registration |
 
 A result is registered only where its row gives a Palomar identifier.

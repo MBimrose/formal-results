@@ -1,6 +1,6 @@
 # Unit fraction sums near 1: an upper bound with iterated logarithms (Erdős Problem 311)
 
-> **Status: submitted to the Palomar registry, 24 December 2026.** Kernel-checked in Lean 4 with Mathlib. No human has read the
+> **Status: registered as PALOMAR-2026-12-24-000282 in the Palomar registry.** Kernel-checked in Lean 4 with Mathlib. No human has read the
 > mathematics of the proof line by line (see "Review status").
 
 ## Result
