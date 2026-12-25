@@ -24,6 +24,6 @@ port added the module header and the compared theorem, replaced one Mathlib lemm
 name (`Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`), and removed internal labels from three comments.
 
 Mathlib was shared with another project in the same repository through an existing download.
-Palomar's own mechanical preflight has not been run; it runs from GitHub Actions on a submitted commit.
+Palomar's own mechanical preflight runs from this repository's GitHub Actions on the submitted commit.
 
 The figure is a diagram of the statement and of earlier results; it involves no computation.

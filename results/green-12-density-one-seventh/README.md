@@ -1,6 +1,6 @@
 # Green's Problem 12 for sets of density at least 1/7
 
-> **Status: draft, not submitted.** Kernel-checked in Lean 4 with Mathlib. No human has read the
+> **Status: submitted to the Palomar registry, 24 December 2026.** Kernel-checked in Lean 4 with Mathlib. No human has read the
 > mathematics of the proof line by line (see "Review status").
 
 ## Result
@@ -68,7 +68,8 @@ L²(f(u+v)). Its largest eigenvalue is at least 1 + x.
   (12 December 2026). The derivation of step 2 here is our own, and it
   holds down to lower densities.
 - The statement is the one of the **Formal Conjectures** project.
-- Everything else was produced by the author's AI systems (see `formalization.yaml`).
+- Everything else was produced by Claude agents (Anthropic) operated by the author, starting from
+  partial results of the author's in-house proving system (see `formalization.yaml`).
 
 ## Files
 
