@@ -1,6 +1,6 @@
 # Green's Problem 12 for sets of density at least 1/7
 
-> **Status: submitted to the Palomar registry, 24 December 2026.** Kernel-checked in Lean 4 with Mathlib. No human has read the
+> **Status: registered as PALOMAR-2026-12-25-000132 in the Palomar registry.** Kernel-checked in Lean 4 with Mathlib. No human has read the
 > mathematics of the proof line by line (see "Review status").
 
 ## Result
