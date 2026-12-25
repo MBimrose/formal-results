@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Green's Problem 12 for sets of density at least 1/7"
+  description: >-
+    Let G be a finite abelian group of order N and A a subset of density α. Green's Problem 12 asks
+    whether there are at least α¹⁵N¹⁰ tuples (x₀, …, x₄, y₀, …, y₄) in G¹⁰ with xᵢ + yⱼ in A
+    whenever j is i, i+1 or i+2 modulo 5; this is Sidorenko's inequality for the ten-vertex Möbius
+    ladder with an abelian sum host. Proves this in Lean 4 with Mathlib for every A with N ≤ 7|A|,
+    that is α ≥ 1/7. The lowest earlier density threshold we found is 1/4 (a written proof in the
+    solved-conjectures project, 12 December 2026). The proof bounds the negative spectrum of the
+    rung operator when the additive energy is small and uses an operator inequality when it is
+    large. It is a partial result: the problem for densities below 1/7 stays open.
+  authors:
+    - "Miles Bimrose"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Miles Bimrose"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [05C35, 11B30]
+
+sources:
+  - title: "Green's Problem 12 for sets of density at least 1/7 (this formalization)"
+    type: original-proof
+    authors:
+      - "Miles Bimrose"
+    relationship: other
+    note: >-
+      The threshold 1/7 and its proof are first presented by this formalization. The argument and
+      the Lean proof were produced by AI agents operated by the author. As far as our literature
+      check could establish (LITERATURE.md), the inequality was not known below density 1/4.
+    author_endorsement: n/a
+  - title: "100 open problems"
+    type: other
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    location: "Problem 12"
+    relationship: background
+    note: "Source of the question."
+    author_endorsement: not-contacted
+  - title: "Green 12 and the ten-vertex Möbius ladder (solved-conjectures project)"
+    type: web discussion
+    contributors:
+      - name: "Cinna Davis"
+        role: "project owner"
+    id: "https://github.com/1337isnot1337/solved-conjectures/tree/main/results/green-12-abelian-mobius-ladder"
+    location: "QUARTER.md"
+    relationship: background
+    note: >-
+      Quarter-density theorem (12 December 2026), the lowest earlier threshold we found. The
+      positivity of T + D/3 and the idea of a separate bound for large additive energy come from it.
+      The derivation used here is our own and nothing was ported from that project's Lean code.
+    author_endorsement: not-contacted
+  - title: "Operator positivity, fourth-moment and density bounds, and bridge inequalities for Sidorenko's conjecture on odd Möbius ladders"
+    type: paper
+    authors:
+      - "H. Peng"
+      - "Y. Wu"
+    id: "aiXiv:2612.03342"
+    location: "abstract"
+    relationship: background
+    note: "Density at least 5/13 and other restricted cases. Source of the rung operator."
+    author_endorsement: not-contacted
+  - title: "FormalConjectures/GreensOpenProblems/12.lean"
+    type: other
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    location: "FormalConjectures/GreensOpenProblems/12.lean"
+    relationship: other
+    note: "The statement is the one of this file (Apache 2.0) with one added hypothesis."
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/12.lean"
+    relationship: other
+    note: >-
+      States the full problem as open, without proof. Challenge.lean is that statement with the
+      added hypothesis `Fintype.card G ≤ 7 * A.card`.
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/main/lean/Conjectures/Green12Spectral.lean"
+    relationship: other
+    note: >-
+      Lean proofs (24 December 2026) of two sufficient conditions for the same inequality: a
+      spectral condition on the Fourier coefficients and a low-moment bound. Neither is a density
+      threshold, and the proof here does not use that code.
+
+status:
+  scope: >-
+    Proves the inequality for every finite abelian group and every set of density at least 1/7.
+    Proves nothing for lower densities, for non-abelian groups or for longer ladders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["TO BE CONFIRMED BY THE AUTHOR"]
+      framework: "AI agents operated by the author, working with the Lean compiler"
+      tool_setup: >-
+        AI-generated: the argument and the Lean proof were produced by large language model agents
+        operated by the author, starting from partial results of the author's in-house multi-agent
+        proving system (models served locally under the aliases grange-1 and holonyak-2). The port
+        to Lean v4.37.0 and the module system, the Challenge, and this packaging were done with an
+        AI coding assistant.
+      cost:
+        wall_time: "about 5 hours"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    No human mathematical input to the proof.
+
+fidelity:
+  divergences: >-
+    None known. The statement is the Formal Conjectures statement with the hypothesis
+    Fintype.card G ≤ 7 * A.card. For empty A the hypothesis forces nothing (a group is non-empty, so
+    it fails), so there is no vacuous case beyond the density condition.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No human has read the mathematics of the proof line by line. The proof is kernel-checked
+    (axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide). The informal
+    account in README.md was written from the Lean source and the working notes by the packaging
+    assistant.
+
+alignment:
+  namespace: "Green12"
+  statements:
+    - source: "Green, 100 open problems, Problem 12, restricted to density at least 1/7"
+      lean: "Green12.green_12_of_density_ge_one_seventh"
+      module: "Solution"
+      status: proved
+      note: "Partial result. The problem stays open for densities below 1/7."
+
+acknowledgements: >-
+  Statement from the Formal Conjectures project. Built on Mathlib.
