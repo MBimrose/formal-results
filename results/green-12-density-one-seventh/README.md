@@ -2,6 +2,14 @@
 
 > **Status: registered as PALOMAR-2026-12-25-000132 in the Palomar registry.** Kernel-checked in Lean 4 with Mathlib. No human has read the
 > mathematics of the proof line by line (see "Review status").
+>
+> **Correction, 26 December 2026.** This threshold is not new. G. H. Liu's repository
+> [GaryHaoyuLiu/green-12](https://github.com/GaryHaoyuLiu/green-12) contains a Lean proof of the same
+> statement (`G12.green12_one_seventh`) in its first commit, dated 16 December 2026, eight days before
+> ours, and reaches density 2/19 in a commit of the same day. An earlier version of this page said that
+> 1/4 was the lowest earlier threshold we found and that 1/7 was first presented here. That was wrong:
+> our search missed Liu's repository. The Lean proof here is correct as checked and is a separate
+> proof; we claim no priority. See LITERATURE.md.
 
 ## Result
 
@@ -20,7 +28,8 @@ The proof gives a little more (`Green12Density5.t5_ge_one_seven` in `Solution.le
 theorem): for every f : G → [0, 7] with mean 1, the normalized weighted count
 t(f) = E ∏ᵢ f(uᵢ+vᵢ₋₁) f(uᵢ+vᵢ) f(uᵢ+vᵢ₊₁) is at least 1.
 
-This is a partial result. The problem for sets of density below 1/7 stays open.
+This is a partial result and not the best one known: Liu's Lean theorems cover α ≥ 2/19, and a
+preprint of A. R. Pullagurla (26 December 2026) claims α ≥ 4/39. The problem stays open below that.
 
 ## Figure
 
@@ -28,15 +37,17 @@ This is a partial result. The problem for sets of density below 1/7 stays open.
 
 Ranges of the density α in which the inequality is proved for every finite abelian group and every
 set: Peng and Wu (α ≥ 5/13), the quarter-density theorem of the solved-conjectures project
-(α ≥ 1/4) and this work (α ≥ 1/7). The earlier results hold for more general hosts and for all odd
+(α ≥ 1/4), Liu (α ≥ 1/7 and then α ≥ 2/19, Lean, 16 December 2026), this work (α ≥ 1/7, 24 December
+2026) and the preprint of Pullagurla (α ≥ 4/39, 26 December 2026, not checked by us). The earlier results hold for more general hosts and for all odd
 ladder lengths; only their consequence for Green's question is drawn. The figure illustrates the
 statement; it is not part of the proof.
 
 ## Why this is of interest
 
 The ten-vertex Möbius ladder is the smallest graph for which Sidorenko's conjecture is not decided,
-and Green's question is its case of abelian sum hosts. The earlier density thresholds we found are
-5/13 and 1/4 (LITERATURE.md). Arguments by density alone get harder as α falls, because the weight
+and Green's question is its case of abelian sum hosts. The earlier density thresholds are
+10/17, 9/20, 5/13, 1/4 and, in Lean, Liu's 1/7 down to 2/19 (LITERATURE.md). What this package adds
+is a second, separately written Lean proof of the 1/7 case against the Formal Conjectures statement. Arguments by density alone get harder as α falls, because the weight
 function 1_A/α is bounded by 1/α only. The proof here combines a spectral argument for sets of small
 additive energy with an operator inequality for sets of large additive energy, and the two ranges
 overlap for α ≥ 1/7.

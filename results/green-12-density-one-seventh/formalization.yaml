@@ -8,10 +8,11 @@ project:
     whether there are at least α¹⁵N¹⁰ tuples (x₀, …, x₄, y₀, …, y₄) in G¹⁰ with xᵢ + yⱼ in A
     whenever j is i, i+1 or i+2 modulo 5; this is Sidorenko's inequality for the ten-vertex Möbius
     ladder with an abelian sum host. Proves this in Lean 4 with Mathlib for every A with N ≤ 7|A|,
-    that is α ≥ 1/7. The lowest earlier density threshold we found is 1/4 (a written proof in the
-    solved-conjectures project, 12 December 2026). The proof bounds the negative spectrum of the
+    that is α ≥ 1/7. The result is not new: G. H. Liu's repository GaryHaoyuLiu/green-12 has a Lean
+    proof of the same statement dated 16 December 2026 and reaches density 2/19. This is a separate
+    proof, stated against the Formal Conjectures file; no priority is claimed. The proof bounds the negative spectrum of the
     rung operator when the additive energy is small and uses an operator inequality when it is
-    large. It is a partial result: the problem for densities below 1/7 stays open.
+    large. It is a partial result and not the best known threshold.
   authors:
     - "Miles Bimrose"
   license: "Apache-2.0"
@@ -26,16 +27,21 @@ classification:
   msc2020: [05C35, 11B30]
 
 sources:
-  - title: "Green's Problem 12 for sets of density at least 1/7 (this formalization)"
-    type: original-proof
+  - title: "Green #12: machine-checked partial results (density at least 1/7, later 2/19)"
+    type: other
     authors:
-      - "Miles Bimrose"
-    relationship: other
+      - "G. H. Liu"
+    id: "https://github.com/GaryHaoyuLiu/green-12/tree/44746c01779e37bc6073c5ad88e73d5c6dc2fb18"
+    location: "README.md; artifacts/green12-seventh.zip; first commit 24d63a1, 16 December 2026 (UTC)"
+    relationship: independently-proves
     note: >-
-      The threshold 1/7 and its proof are first presented by this formalization. The argument and
-      the Lean proof were produced by Claude agents (Anthropic) operated by the author. As far as our literature
-      check could establish (LITERATURE.md), the inequality was not known below density 1/4.
-    author_endorsement: n/a
+      Earlier Lean proof of the same statement (theorem G12.green12_one_seventh, with an 11-page
+      manuscript), and of lower thresholds down to 2/19 on the same day. We learned of it on
+      26 December 2026, after registration; our working records contain no reference to it. We
+      have not rebuilt Liu's Lean project. The argument and the Lean proof here were produced by
+      Claude agents (Anthropic) operated by the author. Version 1 of this entry wrongly described
+      the 1/7 threshold as first presented here.
+    author_endorsement: not-contacted
   - title: "100 open problems"
     type: other
     authors:
@@ -54,7 +60,7 @@ sources:
     location: "QUARTER.md"
     relationship: background
     note: >-
-      Quarter-density theorem (12 December 2026), the lowest earlier threshold we found. The
+      Quarter-density theorem (12 December 2026). The
       positivity of T + D/3 and the idea of a separate bound for large additive energy come from it.
       The derivation used here is our own and nothing was ported from that project's Lean code.
     author_endorsement: not-contacted
@@ -88,6 +94,12 @@ related_formalizations:
       Lean proofs (24 December 2026) of two sufficient conditions for the same inequality: a
       spectral condition on the Fourier coefficients and a low-moment bound. Neither is a density
       threshold, and the proof here does not use that code.
+  - id: "https://github.com/GaryHaoyuLiu/green-12"
+    relationship: independent
+    note: >-
+      Earlier Lean proofs (16 and 17 December 2026) of the same inequality for density at least
+      1/7, 10/77, 1/8 and further thresholds down to 2/19, and for all abelian groups of order at
+      most 640. Stronger than the result here. Our proof does not use that code.
 
 status:
   scope: >-
